@@ -72,3 +72,19 @@ One entry per build or run problem, newest last. Triage codes (as in the sibling
 | Code | Problem | Root cause | Fix |
 |------|---------|------------|-----|
 | S | The IA64 install check for 0.2.1 first installed the 0.2.0 kit | `kit.sh` failed (a lost session left an empty build log), and the previous kit was still in [.KIT_IA64] | `installcheck.sh` requires the installed program to report kit.env's version; rerun `kit.sh` |
+
+## 0.2.2 (2026-11-28)
+
+| Code | Problem | Root cause | Fix |
+|------|---------|------------|-----|
+| L | A config's `{ref>4294967295}` or `{ref<4294967295}` asked for 4 GB of blanks (found reading the code, not run) | `ffFormatApply` used the width as it came | Padding stops at 1024 columns (`FF_FORMAT_PAD_MAX`); truncation is unchanged |
+
+Upstream 2.71.0 and 2.72.0 change no module, option, config key or format argument that we
+implement (compared through the changelog, the JSON schema and the sources of the modules, options and
+format engine). The new `spin` logo needs `--watch`, which we do not have; such a config falls
+back to the builtin logo with a warning, as image types do.
+
+x86-64 only: the IA64 node is unavailable, so its build, tests, kit and install check were
+bypassed and IA64 stays on 0.2.1. `tools/test.sh` 86/86, smoke test 8/8. The two `session` checks
+on Users need somebody logged in interactively; with nobody there they fail, in 0.2.1 as in 0.2.2
+(`No interactive sessions visible`). The run was made with one `ssh -tt` session held open.

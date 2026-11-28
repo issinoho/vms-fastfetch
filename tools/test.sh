@@ -50,6 +50,10 @@ addcase configunix "-c tests/sample.jsonc -s os -l none"
 addcase preset "-c ci"
 addcase presetall "-c all -l none"
 addcase osformat "-s os -l none --os-format \"{name}|{version}|{arch}\""
+addcase padright "-s os -l none --os-format \"{name>12}|{name<12}|{name:4}\""
+addcase padhuge "-s os -l none --os-format \"{name>4294967295}|\""
+addcase padhugel "-s os -l none --os-format \"{name<4294967295}|\""
+addcase trunchuge "-s os -l none --os-format \"{name:4294967295}|\""
 addcase diskkey "-s disk -l none --disk-key \"Vol {mountpoint}\" --disk-format \"{size-percentage} {filesystem}\""
 addcase json "-j -s title:os:cpu:memory:disk:gpu:break"
 addcase si "-s memory -l none --size-binary-prefix si --size-ndigits 1"
@@ -107,6 +111,7 @@ esc() { section "$1" | grep -aq $'\033'; }
 noesc() { ! esc "$1"; }
 first() { section "$1" | head -1 | grep -aqF -- "$2"; }
 matches() { section "$1" | grep -aqE -- "$2"; }
+padded() { section "$1" | tr -d '\r\n' | grep -aqP "^OS: $2\$"; }
 ok() { [ "$(status "$1")" = "%X00000001" ]; }
 # Lines in the default run, logo column stripped (it is 29 wide plus padding).
 grepdefault() { section default | sed -E 's/^.{29} *//' | grep -aqE -- "$1"; }
@@ -170,6 +175,11 @@ check "preset: ci shows Version"        has preset "Version: vms-fastfetch"
 check "presetall: Terminal Size errors hidden" lacks presetall "Terminal Size:"
 check "presetall: Date & Time"          has presetall "Date & Time: "
 check "osformat: by name"               matches osformat '^OS: OpenVMS\|[EV][0-9.A-Z-]+\|(x86_64|IA64)$'
+check "padright: pad and truncate"      matches padright '^OS:      OpenVMS\|OpenVMS     \|Open$'
+check "padhuge: success"                ok padhuge
+check "padhuge: padded to 1024"         padded padhuge ' {1017}OpenVMS\|'
+check "padhugel: padded to 1024"        padded padhugel 'OpenVMS {1017}\|'
+check "trunchuge: text whole"           matches trunchuge '^OS: OpenVMS\|$'
 check "diskkey: key from mountpoint"    matches diskkey '^Vol DISK\$[A-Z0-9_$]+: [0-9]+% ODS-[25]$'
 check "json: valid, typed"              jsoncheck 'import json,sys; d=json.load(sys.stdin); t={e["type"]:e for e in d}; assert t["OS"]["result"]["prettyName"].startswith("OpenVMS"); assert isinstance(t["CPU"]["result"]["coresOnline"], int); assert isinstance(t["Memory"]["result"]["total"], int); assert isinstance(t["Disk"]["result"], (list, dict)); assert t["GPU"]["error"]; assert "Break" not in t'
 check "json: no escapes"                noesc json

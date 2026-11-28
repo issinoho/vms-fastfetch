@@ -96,6 +96,7 @@ fastfetch reads /proc and sysfs.
 | 3. JSONC config, presets, format strings, `--format json`, `--gen-config`; `tools/test.sh` 68/68 | done | done |
 | 4. PCSI kit `ISSINOHO <base> FASTFETCH V0.1-0` (`tools/kit.sh`); install check: install, smoke 8/8, clean removal (`tools/installcheck.sh`) | done | done |
 | 5. CPUUsage, Loadavg (instantaneous), DNS, Command (DCL), Queues; kit V0.2-0 install-checked; `tools/test.sh` 78/78 | done | done |
+| 0.2.2: follows fastfetch 2.72.0, padding limit; kit V0.2-2 install-checked; `tools/test.sh` 86/86 | not built (node unavailable; 0.2.1 is current) | done |
 
 The probe findings that shape the detection code are in [docs/PROBES.md](docs/PROBES.md).
 

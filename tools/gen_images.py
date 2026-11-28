@@ -151,7 +151,7 @@ def banner():
                  f'<text x="{x+48}.0" y="274" text-anchor="middle" font-family="{SANS}" font-size="17" '
                  f'font-weight="bold" fill="#3b382f">{label}</text></g>')
     o.append(f'<text x="812" y="352" font-family="{SANS}" font-size="16" fill="#8fa6b8">'
-             'fastfetch 2.70 compatible  ·  JSONC configs  ·  PCSI kits</text>')
+             'fastfetch 2.72 compatible  ·  JSONC configs  ·  PCSI kits</text>')
     o.append("</svg>")
     return "\n".join(o) + "\n"
 

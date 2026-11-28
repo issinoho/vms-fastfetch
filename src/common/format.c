@@ -80,6 +80,10 @@ ffArgRender (FFstrbuf *out, const FFformatarg *a)
     }
 }
 
+/* The widest {ref<len} or {ref>len} pads to.  A config's width was used as
+   it came, so "{1>4294967295}" asked for 4 GB of blanks.  */
+#define FF_FORMAT_PAD_MAX 1024
+
 static const FFformatarg *
 findArg (const char *ref, uint32_t len, uint32_t *next, uint32_t n, const FFformatarg *args)
 {
@@ -212,6 +216,9 @@ ffFormatApply (FFstrbuf *out, const char *fmt, uint32_t n, const FFformatarg *ar
             ffStrbufInit (&v);
             ffArgRender (&v, a);
             vis = ffVisibleWidth (v.chars, v.length);
+            /* Bound the padding only: {ref:len} cannot make the text longer.  */
+            if (op != ':' && width > FF_FORMAT_PAD_MAX)
+              width = FF_FORMAT_PAD_MAX;
             if (op == ':' && vis > width && v.length == vis)
               v.length = width, v.chars[width] = 0;
             if (op == '>' && vis < width)

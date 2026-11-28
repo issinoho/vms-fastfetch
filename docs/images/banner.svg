@@ -94,5 +94,5 @@
 <text x="974" y="172" font-family="'DejaVu Sans','Liberation Sans','Helvetica Neue',Arial,sans-serif" font-size="30" fill="#9fd3ff">for OpenVMS</text>
 <g><rect x="812" y="254" width="96" height="46" rx="7" fill="#a69d86"/><rect x="812" y="248" width="96" height="46" rx="7" fill="#d9d2bf"/><rect x="817" y="251" width="86" height="34" rx="5" fill="#f1ecdf"/><text x="860.0" y="274" text-anchor="middle" font-family="'DejaVu Sans','Liberation Sans','Helvetica Neue',Arial,sans-serif" font-size="17" font-weight="bold" fill="#3b382f">IA64</text></g>
 <g><rect x="924" y="254" width="96" height="46" rx="7" fill="#a69d86"/><rect x="924" y="248" width="96" height="46" rx="7" fill="#d9d2bf"/><rect x="929" y="251" width="86" height="34" rx="5" fill="#f1ecdf"/><text x="972.0" y="274" text-anchor="middle" font-family="'DejaVu Sans','Liberation Sans','Helvetica Neue',Arial,sans-serif" font-size="17" font-weight="bold" fill="#3b382f">x86-64</text></g>
-<text x="812" y="352" font-family="'DejaVu Sans','Liberation Sans','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#8fa6b8">fastfetch 2.70 compatible  ·  JSONC configs  ·  PCSI kits</text>
+<text x="812" y="352" font-family="'DejaVu Sans','Liberation Sans','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#8fa6b8">fastfetch 2.72 compatible  ·  JSONC configs  ·  PCSI kits</text>
 </svg>
